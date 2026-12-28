@@ -17,7 +17,13 @@ class TwinElement extends HTMLElement {
         this.root.render(<ChatWidget
             apiUrl={this.getAttribute("api-url") ?? ""}
             siteKey={this.getAttribute("site-key") ?? ""}
+            host={this}
         />);
+    }
+
+    /** Open the chat from the page, optionally with a question filled in (not sent). */
+    open(message?: string) {
+        this.dispatchEvent(new CustomEvent("ts-twin:open", { detail: { message } }));
     }
 
     disconnectedCallback() {

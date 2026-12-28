@@ -6,7 +6,7 @@ const GREETING: Msg = {
     content: "Hi! I'm TS's assistant. Ask me about TS's work, skills or what the team can build for you.",
 };
 
-export default function ChatWidget({ apiUrl, siteKey }: { apiUrl: string; siteKey: string }) {
+export default function ChatWidget({ apiUrl, siteKey, host }: { apiUrl: string; siteKey: string; host: HTMLElement }) {
     const [open, setOpen] = useState(false);
     const [messages, setMessages] = useState<Msg[]>([GREETING]);
     const [input, setInput] = useState("");
@@ -23,6 +23,18 @@ export default function ChatWidget({ apiUrl, siteKey }: { apiUrl: string; siteKe
     useEffect(() => {
         if (open) inputRef.current?.focus();
     }, [open]);
+
+    // the page can open the chat with a question filled in: see TwinElement.open()
+    useEffect(() => {
+        const onOpen = (e: Event) => {
+            const message = (e as CustomEvent<{ message?: string } | null>).detail?.message;
+            if (message) setInput(message.slice(0, 1000)); // slice: maxLength doesn't apply to values set in code
+            setOpen(true);
+            inputRef.current?.focus(); // already open: the effect above won't run again
+        };
+        host.addEventListener("ts-twin:open", onOpen);
+        return () => host.removeEventListener("ts-twin:open", onOpen);
+    }, [host]);
 
     // Escape closes the panel
     useEffect(() => {

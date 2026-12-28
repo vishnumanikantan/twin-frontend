@@ -11,6 +11,7 @@ declare global {
 let loading: Promise<void> | null = null;
 
 function load(siteKey: string): Promise<void> {
+    if (window.grecaptcha) return Promise.resolve(); // the page already loaded it, e.g. for its contact form
     if (!loading) {
         loading = new Promise((resolve, reject) => {
             const script = document.createElement("script");

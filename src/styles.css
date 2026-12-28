@@ -14,6 +14,7 @@
     right: 24px;
     bottom: 24px;
     z-index: 2147483000;
+    pointer-events: none; /* the closed panel still takes up space: let clicks reach the page */
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: 14px;
     color: var(--twin-text);
@@ -35,6 +36,7 @@
 /* ---------- floating bubble ---------- */
 .bubble {
     position: relative;
+    pointer-events: auto;
     width: 60px;
     height: 60px;
     border: none;
